@@ -1,0 +1,23 @@
+@using RachaAiBlazor.Models
+
+<div class="card border-0 border-bottom mb-3 rounded-0" style="background-color: transparent;">
+    <div class="card-body d-flex justify-content-between align-items-center px-0">
+        <div>
+            <small class="text-muted d-block" style="font-size: 0.8rem;">@GrupoItem.Categoria</small>
+            <span class="fw-bold text-dark" style="font-size: 1.1rem;">@GrupoItem.Nome</span>
+        </div>
+        <div class="text-end">
+            <small class="text-muted d-block" style="font-size: 0.8rem;">
+                @(GrupoItem.NoVermelho ? "Você deve" : "Você recebe")
+            </small>
+            <span class="fw-bold @(GrupoItem.NoVermelho ? "text-danger" : "text-success")">
+                R$ @GrupoItem.ValorPendente.ToString("N2")
+            </span>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public Grupo GrupoItem { get; set; } = new();
+}
